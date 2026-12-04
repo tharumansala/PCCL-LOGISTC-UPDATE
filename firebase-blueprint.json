@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "PcclDatabaseState": {
+      "title": "PCCL Database Master State",
+      "description": "Central repository state for liquid chlorine imports, exports, and tenders",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "description": "Monotonically increasing database revision version"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of the latest save"
+        },
+        "referenceData": {
+          "type": "object",
+          "description": "Tenders, suppliers, shipping lines, and reference lists"
+        },
+        "imports": {
+          "type": "array",
+          "description": "Import shipment records"
+        },
+        "exports": {
+          "type": "array",
+          "description": "Export cylinder movements"
+        },
+        "upcomingShipments": {
+          "type": "array",
+          "description": "Snapshot mirror of Sheet 6 upcoming shipments"
+        }
+      },
+      "required": ["version", "updatedAt", "referenceData", "imports", "exports"]
+    },
+    "UpcomingShipment": {
+      "title": "Sheet 6 Upcoming Shipment",
+      "description": "Independent upcoming, in-transit, overdue, and completed shipments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tenderNo": { "type": "string" },
+        "supplier": { "type": "string" },
+        "tenderType": { "type": "string" },
+        "shipmentType": { "type": "string" },
+        "quantityMT": { "type": "number" },
+        "cylindersCount": { "type": "number" },
+        "containersCount": { "type": "number" },
+        "vessel": { "type": "string" },
+        "voyage": { "type": "string" },
+        "shipmentDate": { "type": "string" },
+        "modApproval": { "type": "string" },
+        "oblSent": { "type": "string" },
+        "expectedDeliveryDate": { "type": "string" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "tenderNo", "supplier", "shipmentType", "status"]
+    }
+  },
+  "firestore": {
+    "/pccl_database/{docId}": {
+      "schema": "PcclDatabaseState",
+      "description": "Collection storing synchronized PCCL liquid chlorine database master_state"
+    },
+    "/upcomingShipments/{docId}": {
+      "schema": "UpcomingShipment",
+      "description": "Independent collection for Sheet 6 upcoming shipments"
+    }
+  }
+}

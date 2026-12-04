@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- Sunset Sky Gradient: Golden horizon to deep blue evening twilight -->
+    <linearGradient id="skyGrad" x1="0%" y1="70%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="18%" stop-color="#f59e0b" />
+      <stop offset="35%" stop-color="#fbbf24" />
+      <stop offset="55%" stop-color="#fdba74" />
+      <stop offset="72%" stop-color="#60a5fa" />
+      <stop offset="88%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <!-- Glowing Sun Disc -->
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="25%" stop-color="#fffbeb" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#fde047" stop-opacity="0.85" />
+      <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Harbor Water -->
+    <linearGradient id="harborGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="35%" stop-color="#0891b2" />
+      <stop offset="70%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Asphalt Yard -->
+    <linearGradient id="yardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#292524" />
+      <stop offset="35%" stop-color="#44403c" />
+      <stop offset="65%" stop-color="#78716c" />
+      <stop offset="100%" stop-color="#1c1917" />
+    </linearGradient>
+
+    <!-- Container Ship Hull -->
+    <linearGradient id="hullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="85%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+
+    <!-- Yellow-Black Hazard Stripes -->
+    <pattern id="hazardPattern" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="20" height="40" fill="#eab308" />
+      <rect x="20" width="20" height="40" fill="#18181b" />
+    </pattern>
+
+    <!-- Global Network Dot Glow -->
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- 1. Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)" />
+
+  <!-- 2. Golden Sunset Sun Glow -->
+  <circle cx="280" cy="520" r="320" fill="url(#sunGlow)" />
+  <circle cx="280" cy="520" r="160" fill="url(#sunGlow)" />
+  <circle cx="280" cy="520" r="65" fill="#ffffff" />
+
+  <!-- 3. Horizon Atmospheric Glow & Sun Flare Beam -->
+  <rect x="0" y="490" width="1050" height="70" fill="#fed7aa" opacity="0.45" />
+
+  <!-- 4. Upper Sky Cumulus Clouds in Golden/Amber Twilight -->
+  <path d="M 0,420 Q 180,390 380,410 T 800,430 T 1200,400 T 1600,410 L 1920,420 L 1920,530 L 0,530 Z" fill="#fb923c" opacity="0.35" />
+  <path d="M 0,340 Q 240,310 520,330 T 1100,320 T 1700,330 L 1920,340 L 1920,440 L 0,440 Z" fill="#fdba74" opacity="0.25" />
+
+  <!-- 5. Global Air Cargo Network Digital Connectivity Grid & Flight Trajectories -->
+  <!-- World Map Silhouette (Subtle Digital Overlay in Top Right Sky) -->
+  <g opacity="0.22" fill="#e0f2fe">
+    <!-- North America & Europe & Asia Nodes -->
+    <path d="M 1100,80 Q 1160,70 1220,110 T 1300,160 T 1240,210 T 1150,180 Z" />
+    <path d="M 1340,60 Q 1420,50 1490,90 T 1560,150 T 1480,180 T 1360,130 Z" />
+    <path d="M 1520,110 Q 1660,90 1780,140 T 1880,240 T 1760,280 T 1620,220 Z" />
+  </g>
+
+  <!-- Flight / Shipping Arcs with Glowing Dashed Vectors -->
+  <g fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="8 6" opacity="0.75">
+    <path d="M 680,260 Q 950,90 1320,140" />
+    <path d="M 720,240 Q 1120,40 1620,110" />
+    <path d="M 1320,140 Q 1500,80 1750,180" />
+    <path d="M 1120,420 Q 1380,280 1680,320" />
+    <path d="M 780,480 Q 1040,360 1420,380" stroke="#fde047" stroke-width="1.8" />
+  </g>
+
+  <!-- Network Hub Pulse Nodes -->
+  <g>
+    <circle cx="1320" cy="140" r="14" fill="url(#nodeGlow)" />
+    <circle cx="1320" cy="140" r="4.5" fill="#ffffff" />
+    <circle cx="1620" cy="110" r="16" fill="url(#nodeGlow)" />
+    <circle cx="1620" cy="110" r="5" fill="#ffffff" />
+    <circle cx="1750" cy="180" r="14" fill="url(#nodeGlow)" />
+    <circle cx="1750" cy="180" r="4" fill="#ffffff" />
+    <circle cx="950" cy="200" r="12" fill="url(#nodeGlow)" />
+    <circle cx="950" cy="200" r="3.5" fill="#ffffff" />
+    <circle cx="1420" cy="380" r="12" fill="url(#nodeGlow)" />
+    <circle cx="1420" cy="380" r="3.5" fill="#ffffff" />
+  </g>
+
+  <!-- 6. Ascending Commercial Cargo Jet Climbing into Golden Sunset Sky -->
+  <g transform="translate(680, 240) rotate(-16)">
+    <!-- Contrail Glow -->
+    <line x1="-380" y1="0" x2="-25" y2="0" stroke="#fef08a" stroke-width="5" opacity="0.45" stroke-linecap="round" />
+    <line x1="-280" y1="0" x2="-20" y2="0" stroke="#ffffff" stroke-width="2.5" opacity="0.75" stroke-linecap="round" />
+
+    <!-- Jet Fuselage (White/Silver with Blue Airline Livery Stripe) -->
+    <ellipse cx="60" cy="0" rx="95" ry="15" fill="#f8fafc" />
+    <path d="M 140,0 L 155,-1 L 140,4 Z" fill="#94a3b8" />
+    <!-- Blue cheatline -->
+    <path d="M -15,0 L 130,0 L 125,4 L -15,4 Z" fill="#1d4ed8" />
+    <!-- Cockpit Windows -->
+    <polygon points="120,-4 135,-3 133,0 118,0" fill="#0f172a" />
+    <!-- Cabin Windows dots -->
+    <g fill="#0f172a" opacity="0.85">
+      <circle cx="15" cy="0" r="1.5" />
+      <circle cx="30" cy="0" r="1.5" />
+      <circle cx="45" cy="0" r="1.5" />
+      <circle cx="60" cy="0" r="1.5" />
+      <circle cx="75" cy="0" r="1.5" />
+      <circle cx="90" cy="0" r="1.5" />
+      <circle cx="105" cy="0" r="1.5" />
+    </g>
+
+    <!-- Main Left Swept Wing -->
+    <polygon points="40,2 10,65 -15,62 30,0" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" />
+    <!-- Winglet -->
+    <polygon points="10,65 14,75 8,76 7,65" fill="#2563eb" />
+    <!-- Jet Engine Nacelle mounted under wing -->
+    <ellipse cx="25" cy="28" rx="20" ry="7" fill="#64748b" />
+    <ellipse cx="40" cy="28" rx="3" ry="6" fill="#334155" />
+    <!-- Engine Thrust Glow -->
+    <polygon points="5,28 -30,25 -30,31" fill="#fde047" opacity="0.6" />
+
+    <!-- Right Wing (Behind fuselage) -->
+    <polygon points="65,-4 100,-48 115,-46 80,-2" fill="#94a3b8" />
+    <!-- T-Tail Vertical Stabilizer & Rudder -->
+    <polygon points="-20,-2 -15,-45 8,-45 0,-2" fill="#1e40af" stroke="#1d4ed8" stroke-width="1" />
+    <polygon points="-22,-2 -35,-12 -28,-14 -15,-2" fill="#cbd5e1" />
+  </g>
+
+  <!-- 7. Calm Harbor Ocean Sea (Middle Ground) -->
+  <rect x="0" y="530" width="1920" height="150" fill="url(#harborGrad)" />
+
+  <!-- Harbor Water Sunset Golden Reflections -->
+  <g opacity="0.6">
+    <ellipse cx="280" cy="545" rx="220" ry="8" fill="#fef08a" />
+    <ellipse cx="280" cy="560" rx="280" ry="9" fill="#fde047" />
+    <ellipse cx="280" cy="580" rx="340" ry="11" fill="#f59e0b" />
+    <ellipse cx="280" cy="605" rx="390" ry="12" fill="#ea580c" />
+    <ellipse cx="280" cy="635" rx="440" ry="14" fill="#c2410c" />
+    <!-- Distant Sea Shimmer lines -->
+    <line x1="50" y1="540" x2="480" y2="540" stroke="#fef08a" stroke-width="2" />
+    <line x1="80" y1="555" x2="560" y2="555" stroke="#fed7aa" stroke-width="3" />
+    <line x1="120" y1="575" x2="620" y2="575" stroke="#fde047" stroke-width="2.5" />
+    <line x1="180" y1="600" x2="680" y2="600" stroke="#ea580c" stroke-width="3.5" />
+  </g>
+
+  <!-- Distant Port Headland & Breakwater Silhouette -->
+  <polygon points="0,528 260,526 380,530 0,535" fill="#431407" opacity="0.8" />
+  <polygon points="420,527 580,527 520,531 430,531" fill="#431407" opacity="0.7" />
+
+  <!-- 8. Large Ocean Container Vessel (Panamax Carrier Ship) Docked at Quay -->
+  <g transform="translate(680, 430)">
+    <!-- Main Hull -->
+    <path d="M 0,110 L 40,110 L 60,85 L 560,85 L 580,110 L 590,145 Q 300,165 0,145 Z" fill="url(#hullGrad)" />
+    <!-- White Superstructure / Accommodation Bridge Block at Stern -->
+    <rect x="420" y="-35" width="95" height="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="2" />
+    <!-- Bridge Wing & Windows -->
+    <rect x="405" y="-30" width="125" height="20" fill="#334155" rx="2" />
+    <g fill="#67e8f9">
+      <rect x="415" y="-27" width="10" height="10" />
+      <rect x="430" y="-27" width="12" height="10" />
+      <rect x="447" y="-27" width="12" height="10" />
+      <rect x="464" y="-27" width="12" height="10" />
+      <rect x="481" y="-27" width="12" height="10" />
+      <rect x="498" y="-27" width="12" height="10" />
+      <rect x="515" y="-27" width="10" height="10" />
+    </g>
+    <!-- Radar Mast & Antennas -->
+    <line x1="470" y1="-35" x2="470" y2="-65" stroke="#e2e8f0" stroke-width="3" />
+    <line x1="455" y1="-50" x2="485" y2="-50" stroke="#e2e8f0" stroke-width="2" />
+    <circle cx="470" cy="-66" r="3" fill="#ef4444" />
+    <!-- Funnel (Exhaust Stack) with Red/Blue PCCL Maritime Livery -->
+    <rect x="525" y="-20" width="28" height="50" fill="#1e40af" rx="2" />
+    <rect x="525" y="-20" width="28" height="15" fill="#dc2626" />
+    <line x1="525" y1="-22" x2="553" y2="-22" stroke="#000000" stroke-width="2" />
+
+    <!-- Deck Container Stacks (Multi-tier, Colorful ISO Containers) -->
+    <!-- Tier 1 Containers (Bottom) -->
+    <rect x="40" y="55" width="70" height="30" fill="#1d4ed8" stroke="#1e40af" stroke-width="1" rx="1" />
+    <rect x="115" y="55" width="70" height="30" fill="#dc2626" stroke="#b91c1c" stroke-width="1" rx="1" />
+    <rect x="190" y="55" width="70" height="30" fill="#059669" stroke="#047857" stroke-width="1" rx="1" />
+    <rect x="265" y="55" width="70" height="30" fill="#d97706" stroke="#b45309" stroke-width="1" rx="1" />
+    <rect x="340" y="55" width="70" height="30" fill="#475569" stroke="#334155" stroke-width="1" rx="1" />
+
+    <!-- Tier 2 Containers -->
+    <rect x="40" y="24" width="70" height="30" fill="#ea580c" stroke="#c2410c" stroke-width="1" rx="1" />
+    <rect x="115" y="24" width="70" height="30" fill="#0284c7" stroke="#0369a1" stroke-width="1" rx="1" />
+    <rect x="190" y="24" width="70" height="30" fill="#16a34a" stroke="#15803d" stroke-width="1" rx="1" />
+    <rect x="265" y="24" width="70" height="30" fill="#dc2626" stroke="#b91c1c" stroke-width="1" rx="1" />
+    <rect x="340" y="24" width="70" height="30" fill="#eab308" stroke="#ca8a04" stroke-width="1" rx="1" />
+
+    <!-- Tier 3 Containers -->
+    <rect x="115" y="-7" width="70" height="30" fill="#2563eb" stroke="#1d4ed8" stroke-width="1" rx="1" />
+    <rect x="190" y="-7" width="70" height="30" fill="#d97706" stroke="#b45309" stroke-width="1" rx="1" />
+    <rect x="265" y="-7" width="70" height="30" fill="#059669" stroke="#047857" stroke-width="1" rx="1" />
+
+    <!-- Bow Water Wake -->
+    <path d="M 0,145 Q -40,150 -80,152 Q -40,142 0,140 Z" fill="#ffffff" opacity="0.6" />
+  </g>
+
+  <!-- 9. Ship-to-Shore (STS) Heavy Container Gantry Cranes (Towering Port Machinery) -->
+  <!-- Crane 1 (Left Major Crane) -->
+  <g transform="translate(920, 220)">
+    <!-- Crane Structural Legs (Vibrant Industrial Maritime Blue) -->
+    <polygon points="0,320 20,320 45,50 30,50" fill="#1d4ed8" />
+    <polygon points="120,320 100,320 75,50 90,50" fill="#1d4ed8" />
+    <polygon points="180,320 160,320 135,50 150,50" fill="#1e40af" />
+    <!-- Diagonal Bracing Girders -->
+    <line x1="10" y1="280" x2="110" y2="200" stroke="#3b82f6" stroke-width="4" />
+    <line x1="110" y1="280" x2="10" y2="200" stroke="#3b82f6" stroke-width="4" />
+    <line x1="15" y1="180" x2="95" y2="100" stroke="#3b82f6" stroke-width="4" />
+    <line x1="95" y1="180" x2="15" y2="100" stroke="#3b82f6" stroke-width="4" />
+    <!-- Horizontal Boom Truss extending over ship and dock -->
+    <rect x="-180" y="40" width="480" height="18" fill="#1e40af" />
+    <rect x="-180" y="58" width="480" height="6" fill="#3b82f6" />
+    <!-- Operator Cabin on boom -->
+    <rect x="-30" y="65" width="30" height="24" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+    <rect x="-26" y="70" width="18" height="12" fill="#38bdf8" />
+    <!-- Hoist Cables and Spreader Bar lifting yellow container -->
+    <line x1="-15" y1="89" x2="-25" y2="150" stroke="#0f172a" stroke-width="1.8" />
+    <line x1="-15" y1="89" x2="-5" y2="150" stroke="#0f172a" stroke-width="1.8" />
+    <!-- Spreader beam -->
+    <rect x="-35" y="150" width="40" height="8" fill="#eab308" stroke="#0f172a" stroke-width="1" />
+    <!-- Lifted Container Suspended in Air -->
+    <rect x="-33" y="158" width="36" height="22" fill="#d97706" stroke="#b45309" stroke-width="1" />
+    <!-- Crane Apex Tower & Guy Wires -->
+    <polygon points="50,40 60,-35 70,-35 80,40" fill="#1d4ed8" />
+    <line x1="65" y1="-35" x2="-180" y2="40" stroke="#e2e8f0" stroke-width="2" />
+    <line x1="65" y1="-35" x2="300" y2="40" stroke="#e2e8f0" stroke-width="2" />
+    <!-- Aircraft warning light on crane peak -->
+    <circle cx="65" cy="-37" r="3.5" fill="#ef4444" />
+  </g>
+
+  <!-- Crane 2 (Right Background Crane) -->
+  <g transform="translate(1220, 260) scale(0.85)">
+    <polygon points="0,320 20,320 45,50 30,50" fill="#1e3a8a" />
+    <polygon points="120,320 100,320 75,50 90,50" fill="#1e3a8a" />
+    <line x1="10" y1="260" x2="110" y2="180" stroke="#2563eb" stroke-width="3" />
+    <line x1="110" y1="260" x2="10" y2="180" stroke="#2563eb" stroke-width="3" />
+    <rect x="-140" y="40" width="400" height="15" fill="#1e3a8a" />
+    <polygon points="50,40 60,-25 70,-25 80,40" fill="#1e3a8a" />
+    <line x1="65" y1="-25" x2="-140" y2="40" stroke="#94a3b8" stroke-width="1.5" />
+    <line x1="65" y1="-25" x2="260" y2="40" stroke="#94a3b8" stroke-width="1.5" />
+    <circle cx="65" cy="-27" r="3" fill="#ef4444" />
+  </g>
+
+  <!-- 10. Foreground Port Logistics Apron & Freight Highway -->
+  <!-- Ground Plane (Quayside & Terminal Roadway) -->
+  <polygon points="0,670 1920,600 1920,1080 0,1080" fill="url(#yardGrad)" />
+
+  <!-- Roadway Golden Sunset Glare & Wet Sheen -->
+  <polygon points="0,670 950,630 1450,1080 0,1080" fill="#f59e0b" opacity="0.14" />
+  <line x1="320" y1="720" x2="980" y2="660" stroke="#fef08a" stroke-width="3" opacity="0.5" stroke-dasharray="24 16" />
+  <line x1="180" y1="840" x2="1180" y2="760" stroke="#fef08a" stroke-width="4" opacity="0.6" stroke-dasharray="32 20" />
+
+  <!-- Logistics Warehouse Facility on the Right -->
+  <g transform="translate(1480, 520)">
+    <!-- Main Logistics Hub Building -->
+    <polygon points="0,80 180,50 440,65 440,240 0,240" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <!-- Blue Roof Fascia (Corporate Logistics Trim) -->
+    <polygon points="0,80 180,50 440,65 440,82 180,68 0,98" fill="#1d4ed8" />
+    <!-- Loading Dock Bays -->
+    <rect x="30" y="150" width="55" height="75" fill="#334155" rx="3" />
+    <rect x="105" y="145" width="55" height="80" fill="#1e293b" rx="3" />
+    <rect x="180" y="140" width="55" height="85" fill="#0f172a" rx="3" />
+    <rect x="255" y="135" width="55" height="90" fill="#1e293b" rx="3" />
+    <!-- Warehouse Windows -->
+    <rect x="30" y="110" width="280" height="15" fill="#60a5fa" opacity="0.75" />
+    <!-- Distribution Center High-Mast Floodlight -->
+    <line x1="20" y1="200" x2="20" y2="30" stroke="#94a3b8" stroke-width="4" />
+    <polygon points="10,30 30,30 35,20 5,20" fill="#334155" />
+    <polygon points="5,30 35,30 65,120 -25,120" fill="#fef08a" opacity="0.15" />
+  </g>
+
+  <!-- Heavy Freight Semi-Trailer Hauler Truck (Driving on Terminal Lane) -->
+  <g transform="translate(1080, 710)">
+    <!-- Cab Headlight Beam Glowing onto Road -->
+    <polygon points="20,105 -180,95 -240,165 20,135" fill="#fef08a" opacity="0.4" />
+    <polygon points="20,105 -120,100 -160,145 20,125" fill="#ffffff" opacity="0.6" />
+
+    <!-- Modern Aerodynamic Cab (Pure Crisp White) -->
+    <path d="M 0,55 L 35,55 L 45,90 L 45,130 L -50,130 L -50,55 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <!-- Windshield & Side Windows with Twilight Sky Reflection -->
+    <polygon points="5,60 30,60 38,88 5,88" fill="#1e293b" />
+    <polygon points="8,62 26,62 33,85 8,85" fill="#38bdf8" opacity="0.8" />
+    <polygon points="-5,60 -40,60 -40,88 -5,88" fill="#1e293b" />
+    <!-- Headlight Unit -->
+    <rect x="38" y="105" width="8" height="14" fill="#ffffff" rx="2" />
+    <!-- Front Chrome Grille -->
+    <rect x="32" y="98" width="12" height="28" fill="#94a3b8" rx="2" />
+
+    <!-- 40ft Shipping Container on Chassis Flatbed Trailer -->
+    <!-- Chassis beam -->
+    <rect x="-380" y="120" width="330" height="14" fill="#0f172a" />
+    <!-- Sea Container (Deep PCCL Maritime Blue) -->
+    <rect x="-375" y="32" width="320" height="92" fill="#1d4ed8" stroke="#1e40af" stroke-width="2" rx="3" />
+    <!-- Corrugated Panel Lines -->
+    <g stroke="#172554" stroke-width="2.5" opacity="0.65">
+      <line x1="-350" y1="34" x2="-350" y2="122" />
+      <line x1="-320" y1="34" x2="-320" y2="122" />
+      <line x1="-290" y1="34" x2="-290" y2="122" />
+      <line x1="-260" y1="34" x2="-260" y2="122" />
+      <line x1="-230" y1="34" x2="-230" y2="122" />
+      <line x1="-200" y1="34" x2="-200" y2="122" />
+      <line x1="-170" y1="34" x2="-170" y2="122" />
+      <line x1="-140" y1="34" x2="-140" y2="122" />
+      <line x1="-110" y1="34" x2="-110" y2="122" />
+      <line x1="-80" y1="34" x2="-80" y2="122" />
+    </g>
+    <!-- White Logo / Container Code marking -->
+    <rect x="-360" y="45" width="40" height="12" fill="#ffffff" opacity="0.9" rx="2" />
+    <rect x="-360" y="62" width="60" height="6" fill="#fbbf24" opacity="0.8" rx="1" />
+
+    <!-- Heavy Truck Wheels & Mudflaps -->
+    <!-- Front Steer Wheels -->
+    <circle cx="20" cy="138" r="18" fill="#0f172a" stroke="#334155" stroke-width="3" />
+    <circle cx="20" cy="138" r="8" fill="#94a3b8" />
+    <!-- Cab Drive Tandem Axles -->
+    <circle cx="-35" cy="138" r="18" fill="#0f172a" stroke="#334155" stroke-width="3" />
+    <circle cx="-35" cy="138" r="8" fill="#94a3b8" />
+    <!-- Trailer Tandem Axles -->
+    <circle cx="-300" cy="138" r="18" fill="#0f172a" stroke="#334155" stroke-width="3" />
+    <circle cx="-300" cy="138" r="8" fill="#94a3b8" />
+    <circle cx="-345" cy="138" r="18" fill="#0f172a" stroke="#334155" stroke-width="3" />
+    <circle cx="-345" cy="138" r="8" fill="#94a3b8" />
+  </g>
+
+  <!-- Stacks of Stored Containers in Terminal Yard (Right Background) -->
+  <g transform="translate(1720, 410)">
+    <rect x="0" y="140" width="90" height="42" fill="#b91c1c" stroke="#dc2626" stroke-width="1" rx="2" />
+    <rect x="95" y="140" width="90" height="42" fill="#1e40af" stroke="#2563eb" stroke-width="1" rx="2" />
+    <rect x="0" y="95" width="90" height="42" fill="#047857" stroke="#059669" stroke-width="1" rx="2" />
+    <rect x="95" y="95" width="90" height="42" fill="#ea580c" stroke="#f97316" stroke-width="1" rx="2" />
+    <rect x="0" y="50" width="90" height="42" fill="#1e40af" stroke="#2563eb" stroke-width="1" rx="2" />
+    <rect x="95" y="50" width="90" height="42" fill="#b91c1c" stroke="#dc2626" stroke-width="1" rx="2" />
+  </g>
+
+  <!-- 11. Dockside Pier Edge with Yellow & Black Hazard Stripes & Bollards (Bottom Left) -->
+  <g transform="translate(0, 830)">
+    <!-- Concrete Pier Apron -->
+    <polygon points="0,0 650,-40 650,150 0,190" fill="#292524" />
+    <!-- Yellow/Black Safety Striping -->
+    <polygon points="0,-12 650,-52 650,-2 0,38" fill="url(#hazardPattern)" stroke="#09090b" stroke-width="2" />
+
+    <!-- Mooring Bollards -->
+    <g transform="translate(180, -26)">
+      <rect x="-14" y="0" width="28" height="34" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+      <ellipse cx="0" cy="0" rx="18" ry="6" fill="#1e293b" />
+    </g>
+    <g transform="translate(460, -42)">
+      <rect x="-14" y="0" width="28" height="34" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+      <ellipse cx="0" cy="0" rx="18" ry="6" fill="#1e293b" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net: block all undeclared collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMasterState(data) {
+      return data.keys().hasAll(['referenceData', 'imports', 'exports', 'version', 'updatedAt'])
+        && data.keys().hasOnly(['referenceData', 'imports', 'exports', 'upcomingShipments', 'version', 'updatedAt'])
+        && data.referenceData is map
+        && data.imports is list
+        && data.imports.size() <= 5000
+        && data.exports is list
+        && data.exports.size() <= 5000
+        && (!('upcomingShipments' in data) || (data.upcomingShipments is list && data.upcomingShipments.size() <= 5000))
+        && data.version is number
+        && data.version >= 1
+        && data.updatedAt is string
+        && data.updatedAt.size() > 0
+        && data.updatedAt.size() <= 64;
+    }
+
+    function isValidUpcomingShipment(data) {
+      return data.keys().hasAll(['id', 'tenderNo', 'supplier', 'shipmentType', 'status'])
+        && data.keys().hasOnly([
+          'id', 'tenderNo', 'supplier', 'tenderType', 'shipmentType',
+          'quantityMT', 'cylindersCount', 'containersCount',
+          'vessel', 'voyage', 'shipmentDate', 'modApproval',
+          'oblSent', 'expectedDeliveryDate', 'status', 'notes',
+          'createdAt', 'updatedAt', '_syncedAt'
+        ])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 64
+        && data.tenderNo is string && data.tenderNo.size() <= 120
+        && data.supplier is string && data.supplier.size() <= 200
+        && data.shipmentType in ['Import', 'Export']
+        && data.status in ['Upcoming', 'In Transit', 'Overdue', 'Completed']
+        && (!('tenderType' in data) || (data.tenderType is string && data.tenderType.size() <= 64))
+        && (!('quantityMT' in data) || (data.quantityMT is number && data.quantityMT >= 0))
+        && (!('cylindersCount' in data) || (data.cylindersCount is number && data.cylindersCount >= 0))
+        && (!('containersCount' in data) || (data.containersCount is number && data.containersCount >= 0))
+        && (!('vessel' in data) || (data.vessel is string && data.vessel.size() <= 120))
+        && (!('voyage' in data) || (data.voyage is string && data.voyage.size() <= 80))
+        && (!('shipmentDate' in data) || (data.shipmentDate is string && data.shipmentDate.size() <= 32))
+        && (!('modApproval' in data) || (data.modApproval is string && data.modApproval.size() <= 32))
+        && (!('oblSent' in data) || (data.oblSent is string && data.oblSent.size() <= 32))
+        && (!('expectedDeliveryDate' in data) || (data.expectedDeliveryDate is string && data.expectedDeliveryDate.size() <= 32))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64))
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    match /pccl_database/{docId} {
+      allow get: if docId == 'master_state';
+      allow list: if false;
+      allow create, update: if docId == 'master_state' && isValidMasterState(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /upcomingShipments/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+      allow create, update: if isValidId(docId)
+        && isValidUpcomingShipment(request.resource.data)
+        && request.resource.data.id == docId;
+      allow delete: if isValidId(docId);
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "lk.pccl.liquidchlorine",
+      "sha256_cert_fingerprints": [
+        "14:6D:E9:7D:0F:52:AB:CE:8B:2F:92:49:1D:BF:7D:4E:94:47:6E:98:CE:E6:3C:91:39:69:1D:95:61:69:E1:92"
+      ]
+    }
+  }
+]

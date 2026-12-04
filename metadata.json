@@ -1,0 +1,8 @@
+{
+  "name": "PCCL Liquid Chlorine Import & Export Database",
+  "description": "Comprehensive database and interactive dashboard for Paranthan Chemicals Company Limited (PCCL) liquid chlorine imports, exports, and tender-wise cylinder tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
